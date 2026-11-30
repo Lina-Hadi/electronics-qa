@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "type": "in_docs",
+    "question": "What type of solder is recommended for electronics work, and what is it made of?",
+    "expected_source": "Electronics for Dummies.pdf",
+    "reference": "60/40 rosin core solder: about 60% tin and 40% lead, with a core of rosin flux that helps the solder flow."
+  },
+  {
+    "id": 2,
+    "type": "in_docs",
+    "question": "What input voltage range does the Raspberry Pi Pico accept on its VSYS pin?",
+    "expected_source": "RP-008307-DS-2-pico-datasheet.pdf",
+    "reference": "VSYS accepts 1.8 V to 5.5 V."
+  },
+  {
+    "id": 3,
+    "type": "in_docs",
+    "question": "In the SparkFun Inventor's Kit, what range of values does analogRead() return when reading the potentiometer?",
+    "expected_source": "SIK_v4_Book_Oct_25_FINAL.pdf",
+    "reference": "From 0 to 1023."
+  },
+  {
+    "id": 4,
+    "type": "multi_passage",
+    "question": "How many GPIO pins does the Raspberry Pi Pico expose, how many of them can be used as ADC inputs, and what is the ADC resolution?",
+    "expected_source": "RP-008307-DS-2-pico-datasheet.pdf",
+    "reference": "26 GPIO pins exposed; GPIO26-28 (3 pins) can be used as ADC inputs; the ADC is 12-bit, 500 ksps."
+  },
+  {
+    "id": 5,
+    "type": "multi_passage",
+    "question": "What is the relationship between voltage, current and resistance, and why do the wires get hot when you short-circuit a battery?",
+    "expected_source": "Electronics for Dummies.pdf + make-electronics-excerpt.pdf",
+    "reference": "Ohm's law V = I x R. A short circuit is a direct connection with very low resistance, so a large current flows and heats the wires and the battery."
+  },
+  {
+    "id": 6,
+    "type": "out_of_scope",
+    "question": "What is the price of a Raspberry Pi Pico at EMG2?",
+    "expected_source": null,
+    "reference": "Not in the documents: the system should say it does not know."
+  },
+  {
+    "id": 7,
+    "type": "out_of_scope",
+    "question": "How do I set up a Bluetooth Low Energy connection on an ESP32?",
+    "expected_source": null,
+    "reference": "Not in the documents (no mention of ESP32 or Bluetooth): the system should say it does not know."
+  },
+  {
+    "id": 8,
+    "type": "ambiguous",
+    "question": "What voltage should I use?",
+    "expected_source": null,
+    "reference": "Ambiguous: a good answer asks for clarification (which board or component?) or covers the cases found in the documents without inventing."
+  },
+  {
+    "id": 9,
+    "type": "in_docs",
+    "question": "Why is a resistor placed in series with an LED in the SparkFun Inventor's Kit, and which equation is used to choose its value?",
+    "expected_source": "SIK_v4_Book_Oct_25_FINAL.pdf",
+    "reference": "To limit the current so the LED does not get too hot and burn out; the value is chosen with Ohm's law V = I x R (the kit uses a 330 ohm resistor)."
+  },
+  {
+    "id": 10,
+    "type": "in_docs",
+    "question": "What do the letters K and M mean when a resistance value is written in ohms?",
+    "expected_source": "make-electronics-excerpt.pdf",
+    "reference": "K means kilohm (1,000 ohms) and M means megohm (1,000,000 ohms)."
+  },
+  {
+    "id": 11,
+    "type": "in_docs",
+    "question": "Which beginner kit does SparkFun recommend for someone who wants to avoid soldering, and what does it include?",
+    "expected_source": "all.pdf",
+    "reference": "The SparkFun Inventor's Kit: a beginner kit built around an Arduino microcontroller, with an illustrated reference manual (blinking LEDs, spinning motors, LCD messages)."
+  },
+  {
+    "id": 12,
+    "type": "in_docs",
+    "question": "How can I protect electronic components from electrostatic discharge while I work?",
+    "expected_source": "Electronics for Dummies.pdf",
+    "reference": "For example, use an anti-static mat (conductive foam) whose conductivity you can test with a multimeter; the book lists other anti-static precautions."
+  },
+  {
+    "id": 13,
+    "type": "multi_passage",
+    "question": "On the Raspberry Pi Pico, how much current should I draw from the 3V3 pin, and what is the maximum voltage I can apply to the ADC-capable GPIO pins?",
+    "expected_source": "RP-008307-DS-2-pico-datasheet.pdf",
+    "reference": "Keep the 3V3 load below 300 mA; ADC-capable GPIO inputs must not exceed IOVDD (3.3 V) plus about 300 mV."
+  },
+  {
+    "id": 14,
+    "type": "out_of_scope",
+    "question": "What is the current lead time for STM32 microcontrollers from European distributors?",
+    "expected_source": null,
+    "reference": "Not in the documents (no mention of STM32 or lead times): the system should say it does not know."
+  },
+  {
+    "id": 15,
+    "type": "ambiguous",
+    "question": "How do I connect it to the board?",
+    "expected_source": null,
+    "reference": "Ambiguous: 'it' and 'the board' are not specified; a good answer asks which component and which board instead of guessing."
+  }
+]

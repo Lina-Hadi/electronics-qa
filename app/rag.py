@@ -34,6 +34,7 @@ Use the context below to answer the question. Base your answer on the context an
 
 - If the context fully answers the question, answer clearly.
 - If it answers only part, give that part and say what is missing.
+- If the context does not contain the answer, say clearly that you don't know, and do not guess.
 
 Context:
 {context}

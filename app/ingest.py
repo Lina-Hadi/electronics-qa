@@ -25,7 +25,7 @@ def chunck_text(text, chunk_size=800, overlap=150):
 def ingest(pdf_path):
     chunks = chunck_text(extract_text(pdf_path))
     embeddings = model.encode(chunks).tolist()
-    collection.add(
+    collection.upsert(
         ids = [f"{pdf_path}-{i}" for i in range(len(chunks))],
         documents= chunks,
         embeddings= embeddings,
@@ -33,11 +33,14 @@ def ingest(pdf_path):
     )
 
 
-pdf_list = [os.getenv(f"PDFPATH{i}") for i in range(1, 6) if os.getenv(f"PDFPATH{i}")]
+def main():
+    pdf_list = [os.getenv(f"PDFPATH{i}") for i in range(1, 6) if os.getenv(f"PDFPATH{i}")]
+    for file in pdf_list:
+        ingest(file)
+
+    data = collection.get(include=["metadatas"])
+    print(Counter(m["source"] for m in data["metadatas"]))
 
 
-for file in pdf_list:
-    ingest(file)
-
-data = collection.get(include=["metadatas"])
-print(Counter(m["source"] for m in data["metadatas"]))
+if __name__ == "__main__":
+    main()
